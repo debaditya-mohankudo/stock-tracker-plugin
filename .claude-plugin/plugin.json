@@ -1,9 +1,22 @@
 {
   "name": "stock-tracker",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Wyckoff thesis monitor for NSE/BSE and US stocks, logged to local SQLite. Diagnostic only.",
   "author": {
     "name": "debaditya-mohankudo"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "mcpServers": {
+    "stock-tracker": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "python",
+        "stock_tracker/mcp_server.py"
+      ]
+    }
+  }
 }
