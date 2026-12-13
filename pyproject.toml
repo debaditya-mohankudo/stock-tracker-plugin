@@ -1,0 +1,15 @@
+[project]
+name = "stock-tracker-plugin"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx2==2.16.2",
+    "matplotlib==3.11.1",
+    "mcp[cli]==2.3.0",
+    "mplfinance==0.12.10b0",
+    "numpy==2.5.1",
+    "pandas==3.0.5",
+    "plotext==5.3.2",
+    "six==1.17.0",
+    "yfinance==1.5.2",
+]

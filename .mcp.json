@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "stock-tracker": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "python",
+        "stock_tracker/mcp_server.py"
+      ]
+    }
+  }
+}
