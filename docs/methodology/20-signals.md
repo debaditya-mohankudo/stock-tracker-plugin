@@ -231,15 +231,13 @@ mechanics as a view.
 
 `load_bhavcopy` was fixed (`ef89274`); `fetch_fno_oi` was deliberately not,
 because Step 2c is drag-only and judgment-gated — a human reads the label
-against the thesis and can discount it — whereas the graph store calibrates
+against the thesis and can discount it — whereas an automated series calibrates
 thresholds against a cross-session series and could not tolerate one
 mechanical outlier per month. **So the discounting is your job here.** On
 `is_expiry: True`, do not read `buildup_label`, `fut_price_chg_pct` or
 `fut_oi_chg_pct` as positioning at all; omit `fno_positioning` from the
 Step 6b breakdown and say in the run output that the F&O read is owed from
-the next session. If you need the real near-month on an expiry day, read it
-from the graph store's `*_near_month_*` metrics rather than from
-`update_fno`.
+the next session.
 
 **Single-stock discipline — same as Step 2b's peer check.** A multi-run
 drift in PCR or repeated same-direction buildup can be the whole F&O

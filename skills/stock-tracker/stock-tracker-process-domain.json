@@ -201,7 +201,7 @@
       "type": "step",
       "label": "Sector demand-driver news sweep (govt / private capex)",
       "mcp_tool": null,
-      "manual_only": "search the sector's demand driver, not the ticker: government capex (Cabinet approvals, scheme outlays, CGA capex pace, tender awards) and private capex (orders, capacity plans, pledges); read the knowledge graph's external_plug owner watch_next first; classify hits as sector_demand context",
+      "manual_only": "search the sector's demand driver, not the ticker: government capex (Cabinet approvals, scheme outlays, CGA capex pace, tender awards) and private capex (orders, capacity plans, pledges); classify hits as sector_demand context",
       "context_only": true,
       "refers_to_term": [
         "SectorDemandDriver",
