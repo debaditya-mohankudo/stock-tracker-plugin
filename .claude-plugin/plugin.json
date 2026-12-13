@@ -1,6 +1,6 @@
 {
   "name": "stock-tracker",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Thesis monitor for NSE/BSE and US stocks that judges each one through its own company knowledge graph, beside its Wyckoff price structure. Logged to local SQLite. Diagnostic only.",
   "author": {
     "name": "debaditya-mohankudo"
@@ -8,13 +8,9 @@
   "license": "MIT",
   "mcpServers": {
     "stock-tracker": {
-      "command": "uv",
+      "command": "python3",
       "args": [
-        "run",
-        "--quiet",
-        "--directory",
-        "${CLAUDE_PLUGIN_ROOT}",
-        "python",
+        "${CLAUDE_PLUGIN_ROOT}/scripts/run.py",
         "stock_tracker/mcp_server.py"
       ]
     }

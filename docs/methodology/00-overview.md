@@ -106,7 +106,7 @@ state in one call, so Step 0 and Step 1 collapse into a single `db_init_state` c
 routine runs. Only fall back to the manual form below if that call fails:
 
 ```bash
-cd "<plugin>" && uv run python -c "
+cd "<plugin>" && python3 scripts/run.py -c "
 from stock_tracker.utils.db_init import load_config, init_db
 cfg = load_config('<slug>')
 init_db(cfg['db_path'])  # applies schema.sql, creates the DB if needed
@@ -140,7 +140,7 @@ pre-open/mid-session/post-close into the one trading day currently fetchable
 (see its docstring):
 
 ```bash
-cd "<plugin>" && uv run python -c "
+cd "<plugin>" && python3 scripts/run.py -c "
 from stock_tracker.utils.trading_date import effective_trading_date
 print(effective_trading_date(exchange='{{cfg.exchange}}'))
 "
@@ -201,9 +201,9 @@ written:
 
 ```bash
 cd "<plugin>"
-QUOTE=$(uv run python -m stock_tracker.utils.price_tools fetch "{{cfg.yf_ticker}}")
+QUOTE=$(python3 scripts/run.py -m stock_tracker.utils.price_tools fetch "{{cfg.yf_ticker}}")
 echo "$QUOTE"
-uv run python -m stock_tracker.utils.price_tools write "{{cfg.db_path}}" "$QUOTE" "{{cfg.exchange}}"
+python3 scripts/run.py -m stock_tracker.utils.price_tools write "{{cfg.db_path}}" "$QUOTE" "{{cfg.exchange}}"
 ```
 
 If `fetch` errors (e.g. wrong Yahoo symbol), stop and surface it rather

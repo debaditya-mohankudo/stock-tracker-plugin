@@ -263,7 +263,7 @@ re-visiting/re-reporting:
 
 ```bash
 cd "<plugin>"
-uv run python -c "
+python3 scripts/run.py -c "
 from stock_tracker.utils.news_seen import load_seen
 print('\n'.join(load_seen('{{cfg.slug}}').keys()))
 "
@@ -303,7 +303,7 @@ page you could not read.
 **Passes 1 and 2 — web and news search.** Run every `cfg["news_queries"]` entry
 plus `"<display_name> stock news"` with `WebSearch`, inline rather than through
 a subagent. Check each result's publication date on the page itself:
-aggregators re-date old stories. `uv run python -m stock_tracker.utils.ddg_news
+aggregators re-date old stories. `python3 scripts/run.py -m stock_tracker.utils.ddg_news
 "<query>" ...` is a fallback (it raises `DDGBlocked` when rate limited). Stop at
 items at or before `prior_news_date` (or older than 48h if there is none); the
 newest item reported sets the new `prior_news_date`.
@@ -412,7 +412,7 @@ names frequently 404 or return almost no history on yfinance, and the
 correct working ticker format is not always the obvious one:
 
 ```bash
-uv run python3 -c "
+python3 scripts/run.py -c "
 import yfinance as yf
 tk = yf.Ticker('<candidate ticker>')
 df = yf.download('<candidate ticker>', period='1y', interval='1wk', progress=False, auto_adjust=True)
@@ -450,7 +450,7 @@ fix the config's ticker list, this isn't something to retry around). Only
 fall back to the manual script below if the tool errors or is unavailable.
 
 ```bash
-cd "<plugin>" && uv run python - <<'EOF'
+cd "<plugin>" && python3 scripts/run.py - <<'EOF'
 import yfinance as yf
 
 tickers = ["{{cfg.yf_ticker}}"] + {{cfg.sector.peer_tickers}} + ["{{cfg.sector.benchmark_ticker}}"]
@@ -554,8 +554,8 @@ and DB are the technical read. Read the two together and do not mix them. The
 graph is never scored.
 
 ```bash
-cd "<plugin>" && uv run python -m stock_tracker.utils.company_graph brief <knowledge_graph>   # drivers within two links of the outcome
-cd "<plugin>" && uv run python -m stock_tracker.utils.company_graph check <knowledge_graph>
+cd "<plugin>" && python3 scripts/run.py -m stock_tracker.utils.company_graph brief <knowledge_graph>   # drivers within two links of the outcome
+cd "<plugin>" && python3 scripts/run.py -m stock_tracker.utils.company_graph check <knowledge_graph>
 ```
 
 - Take each driver in the brief to this run's news, results and price data, and
@@ -597,7 +597,7 @@ Then diff this run's view against the last one, which the pre-flight prints unde
 the company graph, and record it if it changed:
 
 ```bash
-cd "<plugin>" && uv run python -m stock_tracker.utils.watch_next_store put <graph file name> -   # JSON on stdin
+cd "<plugin>" && python3 scripts/run.py -m stock_tracker.utils.watch_next_store put <graph file name> -   # JSON on stdin
 ```
 
 Fields: `updated`, `regime`, `growth_tailwind_now`, `overhang_overheat_now`,

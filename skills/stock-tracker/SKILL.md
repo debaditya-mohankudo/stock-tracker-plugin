@@ -13,7 +13,7 @@ Diagnostic only: this never recommends buying or selling.
 - Plugin code: `${CLAUDE_PLUGIN_ROOT}`. The methodology docs write it as `<plugin>`.
 - Your configs and databases: `~/.stock-tracker/` (or `$STOCK_TRACKER_HOME`).
   Configs are `configs/<slug>.json`.
-- Run Python as `cd "${CLAUDE_PLUGIN_ROOT}" && uv run python ...`.
+- Run Python as `cd "${CLAUDE_PLUGIN_ROOT}" && python3 scripts/run.py ...`.
 
 ## Pre-flight (already run)
 
@@ -47,8 +47,8 @@ The `live` block is the latest human-readable summary of the thesis, rewritten
 each run:
 
 ```bash
-cd "${CLAUDE_PLUGIN_ROOT}" && uv run python -m stock_tracker.utils.live_store show <slug>
-cd "${CLAUDE_PLUGIN_ROOT}" && uv run python -m stock_tracker.utils.live_store put <slug> -   # JSON on stdin
+cd "${CLAUDE_PLUGIN_ROOT}" && python3 scripts/run.py -m stock_tracker.utils.live_store show <slug>
+cd "${CLAUDE_PLUGIN_ROOT}" && python3 scripts/run.py -m stock_tracker.utils.live_store put <slug> -   # JSON on stdin
 ```
 
 Its fields: `as_of`, `wyckoff_phase`, `wyckoff_score`, `bull_case_intact`,

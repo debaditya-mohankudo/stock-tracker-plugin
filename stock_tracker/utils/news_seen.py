@@ -13,8 +13,8 @@ tracked DB itself (same directory as cfg["db_path"]) so it travels with
 the rest of that stock's tracked state.
 
 Usage (CLI, one URL per line on stdin):
-    echo "https://..." | uv run python -m stock_tracker.utils.news_seen mark <slug>
-    uv run python -m stock_tracker.utils.news_seen filter <slug> < candidate_urls.txt
+    echo "https://..." | python3 scripts/run.py -m stock_tracker.utils.news_seen mark <slug>
+    python3 scripts/run.py -m stock_tracker.utils.news_seen filter <slug> < candidate_urls.txt
 
 Usage (library):
     from stock_tracker.utils.news_seen import load_seen, mark_seen, filter_unseen

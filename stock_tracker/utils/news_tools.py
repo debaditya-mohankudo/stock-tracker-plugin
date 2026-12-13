@@ -6,7 +6,7 @@ subagent -- this module only owns the deterministic dedup-and-insert logic
 that used to be copy-pasted into SKILL.md as inline Python.
 
 Usage (batch, reads a JSON array of items from stdin):
-    uv run python -m stock_tracker.utils.news_tools <db_path> <display_name> <<< '[{...}, ...]'
+    python3 scripts/run.py -m stock_tracker.utils.news_tools <db_path> <display_name> <<< '[{...}, ...]'
 
 Each item: {date, headline, source, url, category, sentiment}.
 """

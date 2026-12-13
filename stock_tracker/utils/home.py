@@ -1,15 +1,14 @@
 """Where the tracker keeps its configs and data.
 
-STOCK_TRACKER_HOME unset: configs in stock_tracker/configs, DBs in
-~/project-companion/data. Set: everything the tracker writes, and its configs,
-are under that directory (configs/, data/, backup/), and a config's own
-`db_path` is mapped to data/<file name>.
+Everything the tracker writes, and its configs, are under ~/.stock-tracker, or
+under STOCK_TRACKER_HOME when that is set (configs/, data/, backup/). A config's
+own `db_path` is mapped to data/<file name>.
 
-The modules that use this read it at import time, so set it before the process
-starts. Importing with it set creates the directories and, if there is no
-config yet, copies example.json in.
+The modules that use this read it at import time, so set the variable before the
+process starts. Importing creates the directories and, if there is no config
+yet, copies example.json in.
 
-CLI: python -m stock_tracker.utils.home  (prints the config directory)
+CLI: python3 scripts/run.py -m stock_tracker.utils.home  (prints the config directory)
 """
 
 from __future__ import annotations

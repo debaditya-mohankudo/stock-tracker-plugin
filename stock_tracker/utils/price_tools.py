@@ -6,8 +6,8 @@ means a bad/empty quote can be inspected before it's written, and the DB
 write doesn't require yfinance to succeed in the same process.
 
 Usage:
-    uv run python -m stock_tracker.utils.price_tools fetch <ticker>
-    uv run python -m stock_tracker.utils.price_tools write <db_path> <quote-json> <exchange>
+    python3 scripts/run.py -m stock_tracker.utils.price_tools fetch <ticker>
+    python3 scripts/run.py -m stock_tracker.utils.price_tools write <db_path> <quote-json> <exchange>
 """
 import json
 import os
