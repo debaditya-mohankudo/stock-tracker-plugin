@@ -7,9 +7,9 @@
 ## Adding a new tracked stock
 
 Write `~/.stock-tracker/configs/<slug>.json` with the fields shown in
-`example.json` in the same folder. No code changes are needed. If
-`<plugin>/stock_knowledge_graphs/` has a graph for this company, set
-`knowledge_graph` to `stock_knowledge_graphs/<file>` (Step 3d).
+`example.json` in the same folder. No code changes are needed. Then give it its company
+graph: set `knowledge_graph` to a shipped graph for this company, or build one
+(Step 3d).
 
 Do the actual price/Wyckoff read first (same as any of these three were
 built) — don't scaffold a config with a guessed `thesis_mode`,

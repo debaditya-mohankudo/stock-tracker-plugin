@@ -222,10 +222,10 @@
     },
     "step_3d": {
       "type": "step",
-      "label": "Knowledge-graph watch_next check",
+      "label": "Company graph check",
       "mcp_tool": null,
-      "manual_only": "read the cfg.knowledge_graph file and its stored watch_next; calibrate the news pass and the Step 6b confidence call against it; record a new watch_next if this run's findings changed it",
-      "gated_by": "gate_has_knowledge_graph",
+      "manual_only": "build the company graph if there is none, then judge the run through its drivers and read its stored watch_next; calibrate the news pass and the Step 6b confidence call against it; record a new watch_next if this run's findings changed it",
+      
       "context_only": true,
       "writes": "watch_next store -- conditional",
       "write_condition": "this run's findings materially diverge from watch_next (stale relative_strength, filled flags gap, triggered/lapsed overhang or tailwind)",
@@ -354,7 +354,7 @@
     {"from": "gate_sector_forecast_stale", "type": "gated_by", "to": "step_3c"},
 
     {"from": "step_3c", "type": "precedes", "to": "step_3d"},
-    {"from": "gate_has_knowledge_graph", "type": "gated_by", "to": "step_3d"},
+    
     {"from": "step_3d", "type": "precedes", "to": "step_4"},
     {"from": "step_4", "type": "precedes", "to": "step_4b"},
     {"from": "gate_distribution_with_trigger", "type": "gated_by", "to": "step_4b"},

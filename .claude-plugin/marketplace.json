@@ -3,7 +3,7 @@
   "owner": {
     "name": "debaditya-mohankudo"
   },
-  "description": "Wyckoff thesis monitor for NSE/BSE and US stocks, logged to local SQLite. Diagnostic only.",
+  "description": "Thesis monitor for NSE/BSE and US stocks that judges each one through its own company knowledge graph, beside its Wyckoff price structure. Logged to local SQLite. Diagnostic only.",
   "plugins": [
     {
       "name": "stock-tracker",
