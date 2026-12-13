@@ -45,7 +45,7 @@ import sqlite3
 SCRIPT_DIR = Path(__file__).resolve().parent
 # This script also runs on its own, so it reads the variable itself rather than
 # importing stock_tracker.utils.home.
-_HOME = os.environ.get("STOCK_TRACKER_HOME")
+_HOME = os.environ.get("STOCK_TRACKER_HOME") or "~/.stock-tracker"
 OUTPUT_DIR = Path(_HOME).expanduser().resolve() / "data" if _HOME else SCRIPT_DIR
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
