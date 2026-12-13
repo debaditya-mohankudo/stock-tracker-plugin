@@ -1,6 +1,6 @@
 {
   "name": "stock-tracker",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Thesis monitor for NSE/BSE and US stocks that judges each one through its own company knowledge graph, beside its Wyckoff price structure. Logged to local SQLite. Diagnostic only.",
   "author": {
     "name": "debaditya-mohankudo"
