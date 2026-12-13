@@ -1,6 +1,6 @@
 {
   "name": "stock-tracker",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Wyckoff thesis monitor for NSE/BSE and US stocks, logged to local SQLite. Diagnostic only.",
   "author": {
     "name": "debaditya-mohankudo"
