@@ -544,6 +544,36 @@ a new standalone trigger.
 
 ---
 
+## Step 3d — Knowledge-graph check (skip if `cfg` has no `knowledge_graph`)
+
+Context only, never scored. `cfg["knowledge_graph"]` names a company growth
+graph shipped with the plugin, e.g.
+`stock_knowledge_graphs/tcs-growth-prospects-domain.json`, relative to the
+plugin folder. The graph is the fundamentals vocabulary (what drives earnings
+power and the multiple); the config and DB are the technical read. Read the two
+together and do not mix them.
+
+- Read the file: `meta.title` and `meta.as_of`, then the `nodes` this run
+  touches (the outcome node, and any driver that today's news or price move
+  bears on) with their edges.
+- Its figures are a snapshot as of `meta.as_of`. Quote that date with any of
+  them, and prefer this run's fresh data where the two disagree.
+- A catalyst the graph already frames is not new news.
+- A graph may name other graphs that the plugin does not ship. Skip those.
+
+Then record this run's view, and diff against the last one:
+
+```bash
+cd "<plugin>" && uv run python -m stock_tracker.utils.watch_next_store show <graph file name>   # "no ... row" or "DB not found" on the first run
+cd "<plugin>" && uv run python -m stock_tracker.utils.watch_next_store put <graph file name> -   # JSON on stdin
+```
+
+Fields: `updated`, `regime`, `growth_tailwind_now`, `overhang_overheat_now`,
+`flags`. `put` only when something changed. Never edit the graph file: an
+update of the plugin replaces it.
+
+---
+
 ## Step 4a — Fibonacci retracement levels
 
 **Covered by the same `update_run` call as Step

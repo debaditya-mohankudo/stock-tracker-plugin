@@ -27,6 +27,7 @@
       "refers_to_term": "Points at the term in stock-tracker-domain.json this step's reasoning is actually about."
     }
   },
+
   "nodes": {
     "gate_weekend_holiday": {
       "type": "gate",
@@ -95,6 +96,13 @@
       "condition": "prior_sector_forecast.quarter != current_quarter",
       "doc_ref": "docs/methodology/20-signals.md#step-3c"
     },
+    "gate_has_knowledge_graph": {
+      "type": "gate",
+      "polarity": "enabling",
+      "label": "Config names an existing knowledge-graph file",
+      "condition": "cfg.knowledge_graph is set and the referenced repo-relative file exists",
+      "doc_ref": "docs/methodology/20-signals.md#step-3d"
+    },
     "gate_distribution_with_trigger": {
       "type": "gate",
       "polarity": "enabling",
@@ -123,6 +131,7 @@
       "condition": "prior_forecast.date is more than 7 days old",
       "doc_ref": "docs/methodology/20-signals.md#step-5b"
     },
+
     "step_0": {
       "type": "step",
       "label": "Load config, init DB",
@@ -152,12 +161,7 @@
       "mcp_tool": "update_run(slug) / update_delivery(slug)",
       "writes": "delivery_data",
       "write_condition": "every run (one new daily point, not recomputed state)",
-      "refers_to_term": [
-        "DeliveryPercentage",
-        "DeliveryVsAverage",
-        "ExpiryDayDistortion",
-        "PeerCheck"
-      ],
+      "refers_to_term": ["DeliveryPercentage", "DeliveryVsAverage", "ExpiryDayDistortion", "PeerCheck"],
       "doc_ref": "docs/methodology/20-signals.md#step-2b"
     },
     "step_2b_us": {
@@ -177,12 +181,7 @@
       "writes": "fno_data",
       "write_condition": "every run (one new daily point, not recomputed state)",
       "note_scoring": "Asymmetric weighted input (like price_extension): only ever drags the Step 6b score on a fresh counter-thesis buildup, never lifts it.",
-      "refers_to_term": [
-        "FnOPositioning",
-        "FuturesBuildupLabel",
-        "PutCallRatio",
-        "FnORolloverDistortion"
-      ],
+      "refers_to_term": ["FnOPositioning", "FuturesBuildupLabel", "PutCallRatio", "FnORolloverDistortion"],
       "doc_ref": "docs/methodology/20-signals.md#step-2c"
     },
     "step_3": {
@@ -191,10 +190,7 @@
       "mcp_tool": null,
       "manual_only": "NSE announcements AND Board Meetings tab, plus the company IR site (Pass 0, first-hand before any web search) + WebSearch (Passes 1 and 2) + classify_announcements(slug, items) validate/gate/insert/log (agent supplies labels; judge needs_review only)",
       "writes": "news",
-      "refers_to_term": [
-        "Catalyst",
-        "NewsSentiment"
-      ],
+      "refers_to_term": ["Catalyst", "NewsSentiment"],
       "doc_ref": "docs/methodology/20-signals.md#step-3"
     },
     "step_3a": {
@@ -203,10 +199,7 @@
       "mcp_tool": null,
       "manual_only": "search the sector's demand driver, not the ticker: government capex (Cabinet approvals, scheme outlays, CGA capex pace, tender awards) and private capex (orders, capacity plans, pledges); classify hits as sector_demand context",
       "context_only": true,
-      "refers_to_term": [
-        "SectorDemandDriver",
-        "Catalyst"
-      ],
+      "refers_to_term": ["SectorDemandDriver", "Catalyst"],
       "doc_ref": "docs/methodology/20-signals.md#step-3"
     },
     "step_3b": {
@@ -214,14 +207,7 @@
       "label": "Sector & relative-strength context",
       "mcp_tool": "sector_relative_strength(slug)",
       "context_only": true,
-      "refers_to_term": [
-        "Sector",
-        "Cyclicality",
-        "CapTier",
-        "RelativeStrength",
-        "SectorRotation",
-        "PeerCheck"
-      ],
+      "refers_to_term": ["Sector", "Cyclicality", "CapTier", "RelativeStrength", "SectorRotation", "PeerCheck"],
       "doc_ref": "docs/methodology/20-signals.md#step-3b"
     },
     "step_3c": {
@@ -231,10 +217,20 @@
       "manual_only": "web search for forward-looking brokerage/sector commentary",
       "writes": "sector_forecasts",
       "context_only": true,
-      "refers_to_term": [
-        "SectorForecast"
-      ],
+      "refers_to_term": ["SectorForecast"],
       "doc_ref": "docs/methodology/20-signals.md#step-3c"
+    },
+    "step_3d": {
+      "type": "step",
+      "label": "Knowledge-graph watch_next check",
+      "mcp_tool": null,
+      "manual_only": "read the cfg.knowledge_graph file and its stored watch_next; calibrate the news pass and the Step 6b confidence call against it; record a new watch_next if this run's findings changed it",
+      "gated_by": "gate_has_knowledge_graph",
+      "context_only": true,
+      "writes": "watch_next store -- conditional",
+      "write_condition": "this run's findings materially diverge from watch_next (stale relative_strength, filled flags gap, triggered/lapsed overhang or tailwind)",
+      "refers_to_term": ["Catalyst", "NewsSentiment", "PriceExtension", "ContextOnlySignal"],
+      "doc_ref": "docs/methodology/20-signals.md#step-3d"
     },
     "step_4": {
       "type": "step",
@@ -243,13 +239,7 @@
       "same_call_as": "step_2",
       "writes": "wyckoff_state",
       "write_condition": "phase changed, score moved +/-10, or support/resistance moved +/-2%",
-      "refers_to_term": [
-        "WyckoffPhase",
-        "WyckoffScore",
-        "AccumulationSchematic",
-        "DistributionSchematic",
-        "StructureViolated"
-      ],
+      "refers_to_term": ["WyckoffPhase", "WyckoffScore", "AccumulationSchematic", "DistributionSchematic", "StructureViolated"],
       "doc_ref": "docs/methodology/10-wyckoff.md#step-4"
     },
     "step_4b": {
@@ -259,13 +249,7 @@
       "manual_only": "chart inspection against cfg.accumulation_trigger.sequence_required; advance at most one step per run",
       "gated_by": "gate_distribution_with_trigger",
       "writes": "config file (accumulation_trigger.status)",
-      "refers_to_term": [
-        "AccumulationTriggerSequence",
-        "SecondaryTest",
-        "Spring",
-        "SignOfStrength",
-        "LastPointOfSupport"
-      ],
+      "refers_to_term": ["AccumulationTriggerSequence", "SecondaryTest", "Spring", "SignOfStrength", "LastPointOfSupport"],
       "doc_ref": "docs/methodology/10-wyckoff.md#step-4b"
     },
     "step_4a": {
@@ -275,12 +259,7 @@
       "same_call_as": "step_2",
       "writes": "fib_levels",
       "write_condition": "swing high/low changed, or nearest_level/distance_pct moved +/-0.5pp",
-      "refers_to_term": [
-        "FibonacciRetracement",
-        "SwingHighLow",
-        "Confluence",
-        "SupportResistanceLevel"
-      ],
+      "refers_to_term": ["FibonacciRetracement", "SwingHighLow", "Confluence", "SupportResistanceLevel"],
       "doc_ref": "docs/methodology/20-signals.md#step-4a"
     },
     "step_4c": {
@@ -290,11 +269,7 @@
       "same_call_as": "step_2",
       "writes": "dma_levels",
       "write_condition": "crossover_state != none, or gap_20_50_pct moved >=1pp",
-      "refers_to_term": [
-        "MovingAverage",
-        "GoldenDeathCross",
-        "DMAStacking"
-      ],
+      "refers_to_term": ["MovingAverage", "GoldenDeathCross", "DMAStacking"],
       "doc_ref": "docs/methodology/20-signals.md#step-4c"
     },
     "step_4d": {
@@ -305,9 +280,7 @@
       "writes": "vpoc_state",
       "write_condition": "vpoc_price moved more than 1% from prior_vpoc",
       "context_only": true,
-      "refers_to_term": [
-        "VPOC"
-      ],
+      "refers_to_term": ["VPOC"],
       "doc_ref": "docs/methodology/20-signals.md#step-4d"
     },
     "step_5": {
@@ -315,18 +288,9 @@
       "label": "Shareholding",
       "mcp_tool": null,
       "manual_only": "BSE shareholding-pattern filing fetch",
-      "gated_by": [
-        "gate_shareholding_stale",
-        "gate_has_disclosed_shareholding"
-      ],
+      "gated_by": ["gate_shareholding_stale", "gate_has_disclosed_shareholding"],
       "writes": "shareholding",
-      "refers_to_term": [
-        "ShareholdingPattern",
-        "InstitutionalHolding",
-        "InstDelta",
-        "PromoterHolding",
-        "MacroBenchmarkCheck"
-      ],
+      "refers_to_term": ["ShareholdingPattern", "InstitutionalHolding", "InstDelta", "PromoterHolding", "MacroBenchmarkCheck"],
       "doc_ref": "docs/methodology/20-signals.md#step-5"
     },
     "step_5b": {
@@ -335,19 +299,9 @@
       "label": "Quarterly results and analyst forecasts",
       "mcp_tool": null,
       "manual_only": "BSE result filing / Moneycontrol / Tickertape",
-      "gated_by": [
-        "gate_quarterly_stale",
-        "gate_forecast_stale"
-      ],
-      "writes": [
-        "quarterly_results",
-        "analyst_forecasts"
-      ],
-      "refers_to_term": [
-        "QuarterlyResult",
-        "BeatMiss",
-        "AnalystConsensus"
-      ],
+      "gated_by": ["gate_quarterly_stale", "gate_forecast_stale"],
+      "writes": ["quarterly_results", "analyst_forecasts"],
+      "refers_to_term": ["QuarterlyResult", "BeatMiss", "AnalystConsensus"],
       "doc_ref": "docs/methodology/20-signals.md#step-5b"
     },
     "step_6": {
@@ -355,10 +309,7 @@
       "label": "Diff and flag",
       "mcp_tool": "update_run(slug)",
       "note": "update_run's flags result pre-computes the mechanical rows only -- news classification, promoter/quarterly/analyst/sector-forecast deltas, and the macro-benchmark FII/DII check still need manual synthesis this step.",
-      "refers_to_term": [
-        "Flag",
-        "Corroboration"
-      ],
+      "refers_to_term": ["Flag", "Corroboration"],
       "doc_ref": "docs/methodology/30-confidence.md#step-6"
     },
     "step_6b": {
@@ -366,12 +317,7 @@
       "label": "Composite confidence score",
       "mcp_tool": "signal_weight_table() (weights) + update_run's confidence_signals (4 mechanical rows: fib x Wyckoff, Wyckoff phase, DMA, VPOC)",
       "note": "Qualitative weighted synthesis, not a formula -- everything beyond the 4 mechanical rows (delivery, shareholding, quarterly, sector forecast, management, news, price extension) is manual.",
-      "refers_to_term": [
-        "SignalWeightTable",
-        "ConfidenceScore",
-        "ConfidenceBreakdown",
-        "ContextOnlySignal"
-      ],
+      "refers_to_term": ["SignalWeightTable", "ConfidenceScore", "ConfidenceBreakdown", "ContextOnlySignal"],
       "doc_ref": "docs/methodology/30-confidence.md#step-6b"
     },
     "step_7": {
@@ -379,219 +325,58 @@
       "label": "Update thesis checkpoint",
       "mcp_tool": null,
       "writes": "thesis_checkpoints (DB, append-only) + the live block (a live_store put into the watch_next DB each run -- the human-readable record)",
-      "refers_to_term": [
-        "ThesisCheckpoint",
-        "BullCaseIntact",
-        "WatchItems",
-        "InvalidationTrigger",
-        "Thesis",
-        "AccumulationWatch",
-        "DistributionWatch",
-        "WatchLevel"
-      ],
+      "refers_to_term": ["ThesisCheckpoint", "BullCaseIntact", "WatchItems", "InvalidationTrigger", "Thesis", "AccumulationWatch", "DistributionWatch", "WatchLevel"],
       "doc_ref": "docs/methodology/30-confidence.md#step-7"
     }
   },
+
   "edges": [
-    {
-      "from": "gate_weekend_holiday",
-      "type": "gated_by",
-      "to": "step_0"
-    },
-    {
-      "from": "step_0",
-      "type": "precedes",
-      "to": "step_1"
-    },
-    {
-      "from": "step_1",
-      "type": "precedes",
-      "to": "gate_already_covered"
-    },
-    {
-      "from": "gate_already_covered",
-      "type": "gated_by",
-      "to": "step_2"
-    },
-    {
-      "from": "step_2",
-      "type": "precedes",
-      "to": "step_2b"
-    },
-    {
-      "from": "gate_nse_listed",
-      "type": "gated_by",
-      "to": "step_2b"
-    },
-    {
-      "from": "step_2b",
-      "type": "precedes",
-      "to": "step_2b_us"
-    },
-    {
-      "from": "gate_us_listed",
-      "type": "gated_by",
-      "to": "step_2b_us"
-    },
-    {
-      "from": "step_2b_us",
-      "type": "precedes",
-      "to": "step_2c"
-    },
-    {
-      "from": "step_2b",
-      "type": "precedes",
-      "to": "step_2c"
-    },
-    {
-      "from": "gate_fno_eligible",
-      "type": "gated_by",
-      "to": "step_2c"
-    },
-    {
-      "from": "step_2c",
-      "type": "precedes",
-      "to": "step_3"
-    },
-    {
-      "from": "step_2b",
-      "type": "precedes",
-      "to": "step_3"
-    },
-    {
-      "from": "step_3",
-      "type": "precedes",
-      "to": "step_3a"
-    },
-    {
-      "from": "gate_has_sector",
-      "type": "gated_by",
-      "to": "step_3a"
-    },
-    {
-      "from": "step_3a",
-      "type": "precedes",
-      "to": "step_3b"
-    },
-    {
-      "from": "gate_has_sector",
-      "type": "gated_by",
-      "to": "step_3b"
-    },
-    {
-      "from": "step_3b",
-      "type": "precedes",
-      "to": "step_3c"
-    },
-    {
-      "from": "gate_has_sector",
-      "type": "gated_by",
-      "to": "step_3c"
-    },
-    {
-      "from": "gate_sector_forecast_stale",
-      "type": "gated_by",
-      "to": "step_3c"
-    },
-    {
-      "from": "step_4",
-      "type": "precedes",
-      "to": "step_4b"
-    },
-    {
-      "from": "gate_distribution_with_trigger",
-      "type": "gated_by",
-      "to": "step_4b"
-    },
-    {
-      "from": "step_4b",
-      "type": "precedes",
-      "to": "step_4a"
-    },
-    {
-      "from": "step_4a",
-      "type": "precedes",
-      "to": "step_4c"
-    },
-    {
-      "from": "step_4c",
-      "type": "precedes",
-      "to": "step_4d"
-    },
-    {
-      "from": "step_4d",
-      "type": "precedes",
-      "to": "step_5"
-    },
-    {
-      "from": "gate_shareholding_stale",
-      "type": "gated_by",
-      "to": "step_5"
-    },
-    {
-      "from": "gate_has_disclosed_shareholding",
-      "type": "gated_by",
-      "to": "step_5"
-    },
-    {
-      "from": "step_5",
-      "type": "precedes",
-      "to": "step_5b"
-    },
-    {
-      "from": "gate_quarterly_stale",
-      "type": "gated_by",
-      "to": "step_5b"
-    },
-    {
-      "from": "gate_forecast_stale",
-      "type": "gated_by",
-      "to": "step_5b"
-    },
-    {
-      "from": "step_5b",
-      "type": "precedes",
-      "to": "step_6"
-    },
-    {
-      "from": "step_6",
-      "type": "precedes",
-      "to": "step_6b"
-    },
-    {
-      "from": "step_6b",
-      "type": "precedes",
-      "to": "step_7"
-    },
-    {
-      "from": "step_2",
-      "type": "same_call_as",
-      "to": "step_2b_us"
-    },
-    {
-      "from": "step_2",
-      "type": "same_call_as",
-      "to": "step_4"
-    },
-    {
-      "from": "step_2",
-      "type": "same_call_as",
-      "to": "step_4a"
-    },
-    {
-      "from": "step_2",
-      "type": "same_call_as",
-      "to": "step_4c"
-    },
-    {
-      "from": "step_2",
-      "type": "same_call_as",
-      "to": "step_4d"
-    },
-    {
-      "from": "step_3c",
-      "type": "precedes",
-      "to": "step_4"
-    }
+    {"from": "gate_weekend_holiday", "type": "gated_by", "to": "step_0"},
+    {"from": "step_0", "type": "precedes", "to": "step_1"},
+    {"from": "step_1", "type": "precedes", "to": "gate_already_covered"},
+    {"from": "gate_already_covered", "type": "gated_by", "to": "step_2"},
+
+    {"from": "step_2", "type": "precedes", "to": "step_2b"},
+    {"from": "gate_nse_listed", "type": "gated_by", "to": "step_2b"},
+    {"from": "step_2b", "type": "precedes", "to": "step_2b_us"},
+    {"from": "gate_us_listed", "type": "gated_by", "to": "step_2b_us"},
+    {"from": "step_2b_us", "type": "precedes", "to": "step_2c"},
+    {"from": "step_2b", "type": "precedes", "to": "step_2c"},
+    {"from": "gate_fno_eligible", "type": "gated_by", "to": "step_2c"},
+    {"from": "step_2c", "type": "precedes", "to": "step_3"},
+    {"from": "step_2b", "type": "precedes", "to": "step_3"},
+    {"from": "step_3", "type": "precedes", "to": "step_3a"},
+    {"from": "gate_has_sector", "type": "gated_by", "to": "step_3a"},
+    {"from": "step_3a", "type": "precedes", "to": "step_3b"},
+    {"from": "gate_has_sector", "type": "gated_by", "to": "step_3b"},
+    {"from": "step_3b", "type": "precedes", "to": "step_3c"},
+    {"from": "gate_has_sector", "type": "gated_by", "to": "step_3c"},
+    {"from": "gate_sector_forecast_stale", "type": "gated_by", "to": "step_3c"},
+
+    {"from": "step_3c", "type": "precedes", "to": "step_3d"},
+    {"from": "gate_has_knowledge_graph", "type": "gated_by", "to": "step_3d"},
+    {"from": "step_3d", "type": "precedes", "to": "step_4"},
+    {"from": "step_4", "type": "precedes", "to": "step_4b"},
+    {"from": "gate_distribution_with_trigger", "type": "gated_by", "to": "step_4b"},
+    {"from": "step_4b", "type": "precedes", "to": "step_4a"},
+    {"from": "step_4a", "type": "precedes", "to": "step_4c"},
+    {"from": "step_4c", "type": "precedes", "to": "step_4d"},
+
+    {"from": "step_4d", "type": "precedes", "to": "step_5"},
+    {"from": "gate_shareholding_stale", "type": "gated_by", "to": "step_5"},
+    {"from": "gate_has_disclosed_shareholding", "type": "gated_by", "to": "step_5"},
+    {"from": "step_5", "type": "precedes", "to": "step_5b"},
+    {"from": "gate_quarterly_stale", "type": "gated_by", "to": "step_5b"},
+    {"from": "gate_forecast_stale", "type": "gated_by", "to": "step_5b"},
+
+    {"from": "step_5b", "type": "precedes", "to": "step_6"},
+    {"from": "step_6", "type": "precedes", "to": "step_6b"},
+    {"from": "step_6b", "type": "precedes", "to": "step_7"},
+
+    {"from": "step_2", "type": "same_call_as", "to": "step_2b_us"},
+    {"from": "step_2", "type": "same_call_as", "to": "step_4"},
+    {"from": "step_2", "type": "same_call_as", "to": "step_4a"},
+    {"from": "step_2", "type": "same_call_as", "to": "step_4c"},
+    {"from": "step_2", "type": "same_call_as", "to": "step_4d"}
   ]
 }

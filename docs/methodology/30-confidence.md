@@ -108,7 +108,11 @@ those rows rather than re-deriving them from the raw wyckoff/fib/dma/
 vpoc results by hand. Everything else in the table below still
 needs this step's manual/interactive inputs (delivery, shareholding,
 quarterly, sector forecast, management, news, price extension) folded in
-before landing on a score. 
+before landing on a score. Where the config has a `knowledge_graph`, the
+Step 3d `watch_next` read calibrates these manual inputs — chiefly
+`price_extension` (a rich multiple / mostly-Hold sell-side listed as a
+standing overhang) and `news_sentiment` (telling a fresh catalyst from one
+the graph already frames) — it is not a separate scored row.
 
 **Weighted inputs** — not every signal counts equally; weight by how
 deterministic/hard-to-fake the underlying data is. Call

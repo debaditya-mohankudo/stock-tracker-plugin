@@ -7,7 +7,9 @@
 ## Adding a new tracked stock
 
 Write `~/.stock-tracker/configs/<slug>.json` with the fields shown in
-`example.json` in the same folder. No code changes are needed.
+`example.json` in the same folder. No code changes are needed. If
+`<plugin>/stock_knowledge_graphs/` has a graph for this company, set
+`knowledge_graph` to `stock_knowledge_graphs/<file>` (Step 3d).
 
 Do the actual price/Wyckoff read first (same as any of these three were
 built) — don't scaffold a config with a guessed `thesis_mode`,
@@ -100,3 +102,6 @@ for a stock with no clean sector peers to compare to.
   move `bull_case_intact` on its own — weight it by `poc_volume_share`
   (Zero/Low/Medium per Step 6b's table), and it stays context-only, same
   treatment as sector RS (Step 3b).
+- Do not treat a `knowledge_graph` or its `watch_next` as a scored signal or a
+  standalone trigger (Step 3d).
+- Do not edit a shipped graph file.

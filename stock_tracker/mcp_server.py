@@ -297,7 +297,7 @@ def next_step(slug: str, done: list[str] | None = None) -> dict:
     Walk the stock-tracker process graph
     (.claude/skills/stock-tracker/stock-tracker-process-domain.json) for a run and
     return the next step to do. Gates (weekend/holiday, already covered,
-    sector, F&O, distribution trigger, forecast age, ...) are
+    sector, F&O, knowledge graph, distribution trigger, forecast age, ...) are
     evaluated against the config + prior DB state; steps one MCP call covers
     together (update_run: steps 2/4/4a/4c/4d) count as done once any is done.
 
